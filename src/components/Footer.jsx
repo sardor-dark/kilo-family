@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="logo"><b>Kilo</b> Family</div>
+          <div className="logo"><img className="logo-img" src="/logo-sm.jpg" alt="" width="46" height="46" /><span><b>Kilo</b> Family</span></div>
           <p>Butun oila uchun kiyim. Narx og'irlik bo'yicha.</p>
         </div>
         <div>

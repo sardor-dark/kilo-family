@@ -1,5 +1,5 @@
 /* Boshqaruv paneli dizayni (faqat .panel-root ichida ishlaydi) */
-:root { --main:#ff6b3d; --main-dark:#e5532a; --dark:#1f2430; --gray:#6b7280; --bg:#f4f5f8; --line:#e6e8ee; --r:14px; }
+:root { --main:#347f7c; --main-dark:#296663; --main-bright:#47aeaa; --dark:#1f2430; --gray:#6b7280; --bg:#f4f5f8; --line:#e6e8ee; --r:14px; }
 .panel-root, .panel-root * { box-sizing:border-box; margin:0; padding:0; }
 .panel-root { font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--dark); display:flex; min-height:100vh; line-height:1.5; }
 .panel-root a { color:inherit; text-decoration:none; }
@@ -122,3 +122,29 @@
 .panel-root .addimg:hover { border-color:var(--main); color:var(--main); }
 .panel-root button.chip { cursor:pointer; font:inherit; font-size:14px; }
 .panel-root .filters .input { min-width:180px; }
+
+/* ---- logotip ---- */
+.panel-root .brand img { width:44px; height:44px; border-radius:50%; display:block; margin-bottom:8px; }
+.panel-root .brand b { color:var(--main-bright); }
+
+/* ---- animatsiyalar ---- */
+.panel-root .stat, .panel-root .box { transition:transform .2s, box-shadow .2s; }
+.panel-root a.stat:hover { transform:translateY(-3px); }
+.panel-root .stats .stat { animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards; }
+.panel-root .stats .stat:nth-child(2) { animation-delay:.05s; }
+.panel-root .stats .stat:nth-child(3) { animation-delay:.1s; }
+.panel-root .stats .stat:nth-child(4) { animation-delay:.15s; }
+.panel-root .stats .stat:nth-child(5) { animation-delay:.2s; }
+.panel-root .stats .stat:nth-child(6) { animation-delay:.25s; }
+.panel-root .bar i { transform-origin:bottom; animation:grow .9s cubic-bezier(.2,.7,.2,1) backwards; }
+.panel-root .bar:nth-child(2) i { animation-delay:.06s; }
+.panel-root .bar:nth-child(3) i { animation-delay:.12s; }
+.panel-root .bar:nth-child(4) i { animation-delay:.18s; }
+.panel-root .bar:nth-child(5) i { animation-delay:.24s; }
+.panel-root .bar:nth-child(6) i { animation-delay:.3s; }
+.panel-root .bar:nth-child(7) i { animation-delay:.36s; }
+.panel-root .tbl tbody tr { animation:fadeIn .4s ease backwards; }
+.panel-root .side nav a { transition:background .2s, padding-left .2s; }
+.panel-root .side nav a:hover { padding-left:16px; }
+.panel-root .imgbox img { transition:transform .2s; }
+.panel-root .imgbox:hover img { transform:scale(1.03); }

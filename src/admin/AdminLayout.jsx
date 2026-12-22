@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts.jsx';
 
 const cls = ({ isActive }) => (isActive ? 'on' : '');
@@ -6,10 +6,11 @@ const cls = ({ isActive }) => (isActive ? 'on' : '');
 export default function AdminLayout() {
   const { signOut, profile } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   return (
     <div className="panel-root">
       <aside className="side">
-        <div className="brand"><b>Kilo</b> Family<small>Boshqaruv paneli</small></div>
+        <div className="brand"><img src="/logo-sm.jpg" alt="" /><b>Kilo</b> Family<small>Boshqaruv paneli</small></div>
         <nav>
           <NavLink to="/admin" end className={cls}>📊 Boshqaruv</NavLink>
           <NavLink to="/admin/products" className={cls}>👕 Mahsulotlar</NavLink>
@@ -27,7 +28,9 @@ export default function AdminLayout() {
         </div>
       </aside>
       <main className="content">
-        <Outlet />
+        <div key={pathname} className="page">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

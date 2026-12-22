@@ -13,6 +13,14 @@ export default function Header() {
   const [q, setQ] = useState('');
   const menuRef = useRef(null);
   const navigate = useNavigate();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const close = (e) => {
@@ -53,9 +61,9 @@ export default function Header() {
         </div>
       </div>
 
-      <header className="header">
+      <header className={'header' + (scrolled ? ' scrolled' : '')}>
         <div className="container header-row">
-          <Link to="/" className="logo"><b>Kilo</b> Family</Link>
+          <Link to="/" className="logo"><img className="logo-img" src="/logo-sm.jpg" alt="" width="46" height="46" /><span><b>Kilo</b> Family</span></Link>
 
           <div className="catalog-wrap" ref={menuRef}>
             <button className="catalog-btn" type="button" onClick={() => setOpen(!open)}>
@@ -89,7 +97,7 @@ export default function Header() {
             <Link className="act" to="/favorites"><Icon name="heart" /><span>Saralangan</span></Link>
             <Link className="act" to="/cart">
               <Icon name="bag" /><span>Savat</span>
-              {count > 0 && <em className="badge">{count}</em>}
+              {count > 0 && <em className="badge" key={count}>{count}</em>}
             </Link>
           </div>
         </div>

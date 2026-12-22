@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import Carousel from '../components/Carousel.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import SkeletonGrid from '../components/Skeleton.jsx';
 import { supabase } from '../supabaseClient';
 import { fetchProducts, unwrap } from '../lib/data.js';
 import { useAsync } from '../lib/hooks.js';
 
 const DEFAULT_SLIDES = [
-  { key: 'd1', title: "Kiyim narxi uning og'irligiga qarab", subtitle: "Kg narxi va og'irligi ochiq yozilgan. Halol va shaffof.", cta: 'Xarid qilish', link: '/products', style: { background: 'linear-gradient(120deg,#ff6b3d,#ff9d6c)' } },
-  { key: 'd2', title: 'Chegirmadagi kiyimlar', subtitle: 'Sevimli kiyimlar qulay narxda.', cta: "Chegirmalarni ko'rish", link: '/products?sale=1', style: { background: 'linear-gradient(120deg,#e03131,#ff7a7a)' } },
+  { key: 'd1', title: "Kiyim narxi uning og'irligiga qarab", subtitle: "Kg narxi va og'irligi ochiq yozilgan. Halol va shaffof.", cta: 'Xarid qilish', link: '/products', style: { background: 'linear-gradient(120deg,#347f7c,#47aeaa)' } },
+  { key: 'd2', title: 'Chegirmadagi kiyimlar', subtitle: 'Sevimli kiyimlar qulay narxda.', cta: "Chegirmalarni ko'rish", link: '/products?sale=1', style: { background: 'linear-gradient(120deg,#f0862e,#f6b04a)' } },
   { key: 'd3', title: 'Bolalar uchun yangi kolleksiya', subtitle: "0 dan 12 yoshgacha, yumshoq va sifatli.", cta: 'Bolalar kiyimi', link: '/products/kids', style: { background: 'linear-gradient(120deg,#2f9bf0,#7cc4ff)' } },
 ];
 
@@ -42,7 +43,7 @@ export default function Home() {
       </section>
 
       {error && <p className="msg error">Ma'lumotlarni yuklab bo'lmadi: {error.message}</p>}
-      {loading && <p className="loading">Yuklanmoqda...</p>}
+      {loading && <SkeletonGrid />}
 
       {sale.length > 0 && (
         <>

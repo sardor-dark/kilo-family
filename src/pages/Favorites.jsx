@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard.jsx';
+import SkeletonGrid from '../components/Skeleton.jsx';
 import { useAuth, useFavorites } from '../contexts.jsx';
 import { fetchProducts } from '../lib/data.js';
 import { useAsync } from '../lib/hooks.js';
@@ -23,7 +24,7 @@ export default function Favorites() {
   return (
     <>
       <h1>Tanlanganlar</h1>
-      {loading && <p className="loading">Yuklanmoqda...</p>}
+      {loading && <SkeletonGrid />}
       <div className="grid">
         {list.map((p) => <ProductCard key={p.id} p={p} />)}
         {!loading && !list.length && <p className="empty">Hali hech narsa tanlamagansiz. Mahsulotdagi ♡ tugmasini bosing.</p>}

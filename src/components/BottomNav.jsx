@@ -10,7 +10,7 @@ export default function BottomNav() {
     <nav className="bottom-nav">
       <Link to="/"><Icon name="home" />Bosh sahifa</Link>
       <Link to="/products"><Icon name="grid" />Katalog</Link>
-      <Link to="/cart"><Icon name="bag" />Savat{count > 0 && <em className="badge">{count}</em>}</Link>
+      <Link to="/cart"><Icon name="bag" />Savat{count > 0 && <em className="badge" key={count}>{count}</em>}</Link>
       <Link to="/favorites"><Icon name="heart" />Saralangan</Link>
       {user ? (
         <Link to={isAdmin ? '/admin' : '/orders'}><Icon name="user" />{isAdmin ? 'Panel' : 'Profil'}</Link>

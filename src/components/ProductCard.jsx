@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useInView } from '../lib/useInView.js';
 import { useFavorites } from '../contexts.jsx';
 import { som } from '../lib/format.js';
 import { hasRange, isNew, mainImage, productBase, productFinal } from '../lib/pricing.js';
@@ -7,8 +8,9 @@ export default function ProductCard({ p }) {
   const { ids, toggle } = useFavorites();
   const img = mainImage(p);
   const on = ids.has(p.id);
+  const [ref, seen] = useInView();
   return (
-    <div className="card">
+    <div ref={ref} className={'card reveal' + (seen ? ' in' : '')}>
       <Link className="card-link" to={`/product/${p.id}`}>
         <div className="thumb">
           {img ? <img src={img} alt={p.name} loading="lazy" /> : <div className="noimg">Kilo Family</div>}

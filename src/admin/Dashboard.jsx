@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import CountUp from '../components/CountUp.jsx';
 import { supabase } from '../supabaseClient';
 import { unwrap } from '../lib/data.js';
 import { fmtDate, som, statusLabel } from '../lib/format.js';
@@ -86,12 +87,12 @@ export default function Dashboard() {
     <>
       <h1>Boshqaruv paneli</h1>
       <div className="stats">
-        <Link className="stat" to="/admin/users"><b>{d.usersTotal}</b><span>Ro'yxatdan o'tganlar</span><small>bugun +{d.usersToday} · 7 kunda +{d.usersWeek}</small></Link>
-        <div className="stat"><b>{d.usersGoogle}</b><span>Google orqali kirganlar</span></div>
-        <Link className="stat hot" to="/admin/orders"><b>{d.ordersNew}</b><span>Yangi buyurtmalar</span><small>bugun: {d.ordersToday}</small></Link>
-        <div className="stat"><b>{som(d.revenue)}</b><span>Shu oy tushumi (so'm)</span></div>
-        <Link className="stat" to="/admin/products"><b>{d.productsTotal}</b><span>Mahsulotlar</span></Link>
-        <Link className="stat" to="/admin/reviews"><b>{d.reviewsTotal}</b><span>Izohlar</span></Link>
+        <Link className="stat" to="/admin/users"><b><CountUp value={d.usersTotal} /></b><span>Ro'yxatdan o'tganlar</span><small>bugun +{d.usersToday} · 7 kunda +{d.usersWeek}</small></Link>
+        <div className="stat"><b><CountUp value={d.usersGoogle} /></b><span>Google orqali kirganlar</span></div>
+        <Link className="stat hot" to="/admin/orders"><b><CountUp value={d.ordersNew} /></b><span>Yangi buyurtmalar</span><small>bugun: {d.ordersToday}</small></Link>
+        <div className="stat"><b><CountUp value={d.revenue} format={som} /></b><span>Shu oy tushumi (so'm)</span></div>
+        <Link className="stat" to="/admin/products"><b><CountUp value={d.productsTotal} /></b><span>Mahsulotlar</span></Link>
+        <Link className="stat" to="/admin/reviews"><b><CountUp value={d.reviewsTotal} /></b><span>Izohlar</span></Link>
       </div>
 
       <div className="two">

@@ -1,6 +1,7 @@
 import { useParams, useSearchParams } from 'react-router-dom';
 import Pager from '../components/Pager.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import SkeletonGrid from '../components/Skeleton.jsx';
 import { fetchCategories, fetchProducts } from '../lib/data.js';
 import { useAsync } from '../lib/hooks.js';
 import { productFinal } from '../lib/pricing.js';
@@ -66,7 +67,7 @@ export default function Products() {
       </div>
 
       {error && <p className="msg error">Yuklab bo'lmadi: {error.message}</p>}
-      {loading && <p className="loading">Yuklanmoqda...</p>}
+      {loading && <SkeletonGrid />}
       <div className="grid">
         {shown.map((p) => <ProductCard key={p.id} p={p} />)}
         {!loading && !shown.length && <p className="empty">Hech narsa topilmadi.</p>}

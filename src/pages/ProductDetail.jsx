@@ -88,7 +88,7 @@ export default function ProductDetail() {
         <div>
           {images.length ? (
             <>
-              <img className="main-img" src={images[Math.min(imgIdx, images.length - 1)].url} alt={product.name} />
+              <img key={imgIdx} className="main-img" src={images[Math.min(imgIdx, images.length - 1)].url} alt={product.name} />
               {images.length > 1 && (
                 <div className="thumbs">
                   {images.map((im, k) => (
@@ -108,7 +108,7 @@ export default function ProductDetail() {
           {visible.length > 0 && (
             <p className="rating"><span className="stars">{stars(avg)}</span> {avg.toFixed(1)} <a href="#reviews">({visible.length} izoh)</a></p>
           )}
-          <p className="price big">
+          <p className="price big" key={variantId || 'all'}>
             {!v && hasRange(product) && 'dan '}
             {som(priceNow)} so'm
             {product.discount_percent > 0 && (<> <s>{som(priceOld)}</s> <span className="sale-inline">-{product.discount_percent}%</span></>)}
@@ -117,7 +117,7 @@ export default function ProductDetail() {
           {byWeight && (
             <div className="weightbox">
               Narx kiyim og'irligiga qarab hisoblanadi: <b>1 kg = {som(product.price_per_kg)} so'm</b>
-              <div className="winfo">
+              <div className="winfo" key={variantId || 'none'}>
                 {v ? `Bu kiyim og'irligi: ${kg(v.weight_grams)}. Narxi: ${som(priceNow)} so'm` : "O'lchamni tanlang: og'irligi va aniq narxi shu yerda ko'rinadi."}
               </div>
             </div>

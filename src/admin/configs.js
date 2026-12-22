@@ -35,7 +35,7 @@ export const bannersConfig = {
     { name: 'subtitle', label: 'Qisqa matn', type: 'text', optional: true },
     { name: 'image_url', label: 'Rasm (ixtiyoriy)', type: 'image' },
     { name: 'link', label: 'Havola (masalan /products?sale=1)', type: 'text', optional: true },
-    { name: 'bg_color', label: 'Fon rangi', type: 'color', default: '#ff6b3d' },
+    { name: 'bg_color', label: 'Fon rangi', type: 'color', default: '#347f7c' },
     { name: 'position', label: 'Tartib raqami (kichigi birinchi)', type: 'number', default: 0 },
     { name: 'is_active', label: "Ko'rinsin", type: 'checkbox', default: true },
   ],

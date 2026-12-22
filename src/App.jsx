@@ -29,11 +29,14 @@ import SimpleCrud from './admin/SimpleCrud.jsx';
 import { bannersConfig, branchesConfig, categoriesConfig } from './admin/configs.js';
 
 function SiteLayout() {
+  const { pathname } = useLocation();
   return (
     <>
       <Header />
       <main className="container">
-        <Outlet />
+        <div key={pathname} className="page">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <BottomNav />

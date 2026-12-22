@@ -61,6 +61,7 @@ export default function Login() {
 
   return (
     <div className="auth-card">
+      <img className="auth-logo" src="/logo-sm.jpg" alt="Kilo Family" />
       <h1>{mode === 'signup' ? 'Akkaunt yaratish' : 'Kirish'}</h1>
       <button type="button" className="google-btn" onClick={google}><span className="g">G</span> Google orqali davom etish</button>
       <div className="or"><span>yoki</span></div>
